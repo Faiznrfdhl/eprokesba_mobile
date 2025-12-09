@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
 import 'core/routing/app_routing.dart';
+import 'package:device_preview/device_preview.dart';
+import 'package:flutter/foundation.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(
+    DevicePreview(
+      enabled: !kReleaseMode, // aktif hanya di debug
+      builder: (context) => const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -12,7 +19,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'E-Commerce AApp',
+      builder: DevicePreview.appBuilder,
+      locale: DevicePreview.locale(context),
+      title: 'E-Commerce App',
       routes: appRoutes,
     );
   }
