@@ -1,7 +1,9 @@
+import 'package:eprokesba_app/features/landing/landing_page.dart';
 import 'package:flutter/material.dart';
 import 'core/routing/app_routing.dart';
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/foundation.dart';
+// import 'features/auth/login_page.dart';
 
 void main() {
   runApp(
@@ -21,7 +23,9 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       builder: DevicePreview.appBuilder,
       locale: DevicePreview.locale(context),
-      title: 'E-Commerce App',
+      title: 'E-Prokesba',
+      initialRoute: '/landing',
+      home: const LandingPage(),
       routes: appRoutes,
     );
   }

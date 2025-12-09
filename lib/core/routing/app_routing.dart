@@ -5,7 +5,7 @@ import '../../features/auth/register_page.dart';
 import '../../features/home/home_page.dart';
 
 final Map<String, WidgetBuilder> appRoutes = {
-  '/': (context) => LandingPage(),
+  '/landing': (context) => LandingPage(),
   '/login': (context) => LoginPage(),
   '/register': (context) => RegisterPage(),
   '/home': (context) => HomePage(),
