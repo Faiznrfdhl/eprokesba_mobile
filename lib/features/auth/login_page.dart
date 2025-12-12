@@ -1,7 +1,9 @@
+// lib/login_page.dart
 import 'package:flutter/material.dart';
 import '/widgets/background.dart';
 import '/widgets/custom_input.dart';
 import 'register_page.dart';
+import '../home/home_page.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -11,12 +13,10 @@ class LoginPage extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          // ✅ Background full screen (pakai widget lama kamu)
-          const AppBackground(
-            child: SizedBox.expand(), // ini yang bikin background ngisi penuh layar
-          ),
+          // Background full screen
+          const AppBackground(child: SizedBox.expand()),
 
-          // ✅ Konten di atas background
+          // Konten
           SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(24),
@@ -28,9 +28,8 @@ class LoginPage extends StatelessWidget {
                     "Masuk",
                     style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
                   ),
-
                   const SizedBox(height: 30),
-                  const CustomInput(label: "Email", showCheck: true),
+                  const CustomInput(label: "Email", showCheck: false),
                   const CustomInput(label: "Password", obscure: true),
 
                   Align(
@@ -43,10 +42,9 @@ class LoginPage extends StatelessWidget {
                       ),
                     ),
                   ),
-
                   const SizedBox(height: 20),
 
-                  // Tombol Masuk
+                  // ✅ Tombol Masuk → langsung ke HomePage
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
@@ -58,7 +56,12 @@ class LoginPage extends StatelessWidget {
                         ),
                         elevation: 5,
                       ),
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(builder: (_) => const HomePage()),
+                        );
+                      },
                       child: const Text(
                         "Masuk",
                         style: TextStyle(fontSize: 16, color: Colors.white),
@@ -66,7 +69,7 @@ class LoginPage extends StatelessWidget {
                     ),
                   ),
 
-                  const SizedBox(height: 50),
+                  const SizedBox(height: 32), // ✅ jarak normal
 
                   Center(
                     child: InkWell(
@@ -76,28 +79,40 @@ class LoginPage extends StatelessWidget {
                           MaterialPageRoute(builder: (_) => const RegisterPage()),
                         );
                       },
-                      child: const Text(
-                        "Belum punya akun? Daftar disini",
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                      child: const Text("Belum punya akun? Daftar disini"),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+
+                  const Center(
+                    child: Text(
+                      "Atau login lewat Google",
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+
+                  Center(
+                    child: ElevatedButton(
+                      onPressed: () {},
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: Colors.black,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        padding: const EdgeInsets.all(16),
+                        elevation: 2,
+                      ),
+                      child: Image.asset(
+                        "lib/assets/images/google-logo.png",
+                        width: 32,
+                        height: 32,
                       ),
                     ),
                   ),
 
-                  const SizedBox(height: 20),
-
-                  const Center(child: Text("Atau login lewat Google")),
-
-                  const SizedBox(height: 16),
-
-                  Center(
-                    child: Image.asset(
-                      "lib/assets/images/google-logo.png",
-                      width: 60,
-                    ),
-                  ),
-
-                  // ✅ Jaga jarak bawah agar tidak nempel ke edge
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 20), // ✅ jarak akhir normal
                 ],
               ),
             ),
