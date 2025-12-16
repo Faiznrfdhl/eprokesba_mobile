@@ -1,0 +1,90 @@
+import 'package:flutter/material.dart';
+
+class AppBottomNav extends StatelessWidget {
+  final int currentIndex;
+  final ValueChanged<int> onTap;
+
+  const AppBottomNav({
+    super.key,
+    required this.currentIndex,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return BottomAppBar(
+      elevation: 8,
+      color: Colors.white,
+      child: Row(
+        mainAxisSize: MainAxisSize.max,
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          _buildNavItem(
+            label: "Beranda",
+            index: 0,
+            isActive: currentIndex == 0,
+            onTap: () => onTap(0),
+          ),
+          _buildNavItem(
+            label: "Belanja",
+            index: 1,
+            isActive: currentIndex == 1,
+            onTap: () => onTap(1),
+          ),
+          _buildNavItem(
+            label: "Keranjang",
+            index: 2,
+            isActive: currentIndex == 2,
+            onTap: () => onTap(2),
+          ),
+          _buildNavItem(
+            label: "Disukai",
+            index: 3,
+            isActive: currentIndex == 3,
+            onTap: () => onTap(3),
+          ),
+          _buildNavItem(
+            label: "Profil",
+            index: 4,
+            isActive: currentIndex == 4,
+            onTap: () => onTap(4),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildNavItem({
+    required String label,
+    required int index,
+    required bool isActive,
+    required VoidCallback onTap,
+  }) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(
+                color: isActive ? Color(0xFF1B8A3B) : Colors.transparent,
+                width: 3,
+              ),
+            ),
+          ),
+          child: Center(
+            child: Text(
+              label,
+              style: TextStyle(
+                color: isActive ? Color(0xFF1B8A3B) : Colors.grey,
+                fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+                fontSize: 14,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
